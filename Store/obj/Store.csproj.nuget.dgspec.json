@@ -1,7 +1,7 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Work\\Store\\Store\\Store.csproj": {}
+    "C:\\Work\\Store\\store\\Store.csproj": {}
   },
   "projects": {
     "C:\\Work\\Store\\Store.Business\\Store.Business.csproj": {
@@ -154,14 +154,14 @@
         }
       }
     },
-    "C:\\Work\\Store\\Store\\Store.csproj": {
+    "C:\\Work\\Store\\store\\Store.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Work\\Store\\Store\\Store.csproj",
+        "projectUniqueName": "C:\\Work\\Store\\store\\Store.csproj",
         "projectName": "Store",
-        "projectPath": "C:\\Work\\Store\\Store\\Store.csproj",
+        "projectPath": "C:\\Work\\Store\\store\\Store.csproj",
         "packagesPath": "C:\\Users\\I01512\\.nuget\\packages\\",
-        "outputPath": "C:\\Work\\Store\\Store\\obj\\",
+        "outputPath": "C:\\Work\\Store\\store\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

@@ -15,6 +15,9 @@ builder.Services.AddDbContext<StoreDbContext>(options =>
 builder.Services.AddScoped<ILineItemService, LineItemService>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<IProductService, ProductService>();
+builder.Services.AddScoped<IInventoryService, InventoryService>();
+builder.Services.AddScoped<ISaleService, SaleService>();
+builder.Services.AddScoped<ISaleDetailService, SaleDetailService>();
 
 // Add controllers
 builder.Services.AddControllers();

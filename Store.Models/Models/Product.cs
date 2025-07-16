@@ -43,5 +43,7 @@ namespace Store.Models.Models
         // Navigation properties
         public virtual LineItem LineItem { get; set; } = null!;
         public virtual Category? Category { get; set; }
+        public virtual ICollection<Inventory> InventoryRecords { get; set; } = new List<Inventory>();
+        public virtual ICollection<SaleDetail> SaleDetails { get; set; } = new List<SaleDetail>();
     }
 }

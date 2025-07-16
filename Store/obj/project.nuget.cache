@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "AJlKKaq9oJA=",
+  "dgSpecHash": "IGht9sla2yI=",
   "success": true,
-  "projectFilePath": "C:\\Work\\Store\\Store\\Store.csproj",
+  "projectFilePath": "C:\\Work\\Store\\store\\Store.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\I01512\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\I01512\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
@@ -91,18 +91,18 @@
       "code": "NU1900",
       "level": "Warning",
       "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://pkgs.dev.azure.com/v3e/_packaging/v3e-bethesda-nuget/nuget/v3/index.json.",
-      "projectPath": "C:\\Work\\Store\\Store\\Store.csproj",
+      "projectPath": "C:\\Work\\Store\\store\\Store.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Work\\Store\\Store\\Store.csproj",
+      "filePath": "C:\\Work\\Store\\store\\Store.csproj",
       "targetGraphs": []
     },
     {
       "code": "NU1900",
       "level": "Warning",
       "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://pkgs.dev.azure.com/v3e/_packaging/v3e-nuget/nuget/v3/index.json.",
-      "projectPath": "C:\\Work\\Store\\Store\\Store.csproj",
+      "projectPath": "C:\\Work\\Store\\store\\Store.csproj",
       "warningLevel": 1,
-      "filePath": "C:\\Work\\Store\\Store\\Store.csproj",
+      "filePath": "C:\\Work\\Store\\store\\Store.csproj",
       "targetGraphs": []
     }
   ]
