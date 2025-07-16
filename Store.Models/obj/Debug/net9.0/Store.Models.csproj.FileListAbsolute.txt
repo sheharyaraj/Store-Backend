@@ -1,0 +1,14 @@
+C:\Work\Store\Store.Models\bin\Debug\net9.0\Store.Models.deps.json
+C:\Work\Store\Store.Models\bin\Debug\net9.0\Store.Models.dll
+C:\Work\Store\Store.Models\bin\Debug\net9.0\Store.Models.pdb
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.AssemblyInfoInputs.cache
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.AssemblyInfo.cs
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.csproj.CoreCompileInputs.cache
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.dll
+C:\Work\Store\Store.Models\obj\Debug\net9.0\refint\Store.Models.dll
+C:\Work\Store\Store.Models\obj\Debug\net9.0\Store.Models.pdb
+C:\Work\Store\Store.Models\obj\Debug\net9.0\ref\Store.Models.dll
+C:\Work\Store\store.models\bin\Debug\net9.0\Store.Models.runtimeconfig.json
+C:\Work\Store\store.models\obj\Debug\net9.0\Store.Models.csproj.AssemblyReference.cache
+C:\Work\Store\store.models\obj\Debug\net9.0\Store.Models.genruntimeconfig.cache

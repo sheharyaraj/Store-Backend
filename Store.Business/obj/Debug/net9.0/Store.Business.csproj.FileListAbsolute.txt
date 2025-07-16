@@ -1,0 +1,15 @@
+C:\Work\Store\Store.Business\bin\Debug\net9.0\Store.Business.deps.json
+C:\Work\Store\Store.Business\bin\Debug\net9.0\Store.Business.dll
+C:\Work\Store\Store.Business\bin\Debug\net9.0\Store.Business.pdb
+C:\Work\Store\Store.Business\bin\Debug\net9.0\Store.Models.dll
+C:\Work\Store\Store.Business\bin\Debug\net9.0\Store.Models.pdb
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.csproj.AssemblyReference.cache
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.GeneratedMSBuildEditorConfig.editorconfig
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.AssemblyInfoInputs.cache
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.AssemblyInfo.cs
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.csproj.CoreCompileInputs.cache
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Bu.DE077B69.Up2Date
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.dll
+C:\Work\Store\Store.Business\obj\Debug\net9.0\refint\Store.Business.dll
+C:\Work\Store\Store.Business\obj\Debug\net9.0\Store.Business.pdb
+C:\Work\Store\Store.Business\obj\Debug\net9.0\ref\Store.Business.dll
