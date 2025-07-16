@@ -28,6 +28,7 @@ namespace Store.Business.Services
                     Description = p.Description,
                     CostPrice = p.CostPrice,
                     RetailPrice = p.RetailPrice,
+                    Inventory = p.Inventory,
                     SKU = p.SKU,
                     LineItemId = p.LineItemId,
                     LineItemName = p.LineItem.Name,
@@ -52,6 +53,7 @@ namespace Store.Business.Services
                     Description = p.Description,
                     CostPrice = p.CostPrice,
                     RetailPrice = p.RetailPrice,
+                    Inventory = p.Inventory,
                     SKU = p.SKU,
                     LineItemId = p.LineItemId,
                     LineItemName = p.LineItem.Name,
@@ -76,6 +78,7 @@ namespace Store.Business.Services
                     Description = p.Description,
                     CostPrice = p.CostPrice,
                     RetailPrice = p.RetailPrice,
+                    Inventory = p.Inventory,
                     SKU = p.SKU,
                     LineItemId = p.LineItemId,
                     LineItemName = p.LineItem.Name,
@@ -100,6 +103,7 @@ namespace Store.Business.Services
                     Description = p.Description,
                     CostPrice = p.CostPrice,
                     RetailPrice = p.RetailPrice,
+                    Inventory = p.Inventory,
                     SKU = p.SKU,
                     LineItemId = p.LineItemId,
                     LineItemName = p.LineItem.Name,
@@ -124,6 +128,7 @@ namespace Store.Business.Services
                     Description = p.Description,
                     CostPrice = p.CostPrice,
                     RetailPrice = p.RetailPrice,
+                    Inventory = p.Inventory,
                     SKU = p.SKU,
                     LineItemId = p.LineItemId,
                     LineItemName = p.LineItem.Name,
@@ -164,6 +169,7 @@ namespace Store.Business.Services
                 Description = createDto.Description,
                 CostPrice = createDto.CostPrice,
                 RetailPrice = createDto.RetailPrice,
+                Inventory = createDto.Inventory,
                 SKU = createDto.SKU,
                 LineItemId = createDto.LineItemId,
                 CategoryId = createDto.CategoryId,
@@ -184,6 +190,7 @@ namespace Store.Business.Services
                 Description = product.Description,
                 CostPrice = product.CostPrice,
                 RetailPrice = product.RetailPrice,
+                Inventory = product.Inventory,
                 SKU = product.SKU,
                 LineItemId = product.LineItemId,
                 LineItemName = lineItem?.Name ?? "",
@@ -232,6 +239,7 @@ namespace Store.Business.Services
             product.Description = updateDto.Description;
             product.CostPrice = updateDto.CostPrice;
             product.RetailPrice = updateDto.RetailPrice;
+            product.Inventory = updateDto.Inventory;
             product.SKU = updateDto.SKU;
             product.LineItemId = updateDto.LineItemId;
             product.CategoryId = updateDto.CategoryId;
@@ -246,6 +254,7 @@ namespace Store.Business.Services
                 Description = product.Description,
                 CostPrice = product.CostPrice,
                 RetailPrice = product.RetailPrice,
+                Inventory = product.Inventory,
                 SKU = product.SKU,
                 LineItemId = product.LineItemId,
                 LineItemName = product.LineItem.Name,

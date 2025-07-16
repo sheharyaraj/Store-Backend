@@ -6,6 +6,7 @@ namespace Store.Models.DTOs
         public string? Description { get; set; }
         public decimal CostPrice { get; set; }
         public decimal RetailPrice { get; set; }
+        public int Inventory { get; set; }
         public string? SKU { get; set; }
         public int LineItemId { get; set; }
         public int? CategoryId { get; set; }
@@ -18,6 +19,7 @@ namespace Store.Models.DTOs
         public string? Description { get; set; }
         public decimal CostPrice { get; set; }
         public decimal RetailPrice { get; set; }
+        public int Inventory { get; set; }
         public string? SKU { get; set; }
         public int LineItemId { get; set; }
         public int? CategoryId { get; set; }
@@ -31,6 +33,7 @@ namespace Store.Models.DTOs
         public string? Description { get; set; }
         public decimal CostPrice { get; set; }
         public decimal RetailPrice { get; set; }
+        public int Inventory { get; set; }
         public decimal ProfitMargin => RetailPrice - CostPrice;
         public decimal ProfitPercentage => CostPrice > 0 ? ((RetailPrice - CostPrice) / CostPrice) * 100 : 0;
         public string? SKU { get; set; }

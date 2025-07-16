@@ -23,6 +23,9 @@ namespace Store.Models.Models
         [Column(TypeName = "decimal(8,2)")]
         public decimal RetailPrice { get; set; }
 
+        [Required]
+        public int Inventory { get; set; } = 0;
+
         [StringLength(50)]
         public string? SKU { get; set; }
 

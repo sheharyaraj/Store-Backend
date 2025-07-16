@@ -68,6 +68,7 @@ namespace Store.Models.Database
                 entity.Property(e => e.Description).HasMaxLength(1000);
                 entity.Property(e => e.CostPrice).HasPrecision(8, 2).IsRequired();
                 entity.Property(e => e.RetailPrice).HasPrecision(8, 2).IsRequired();
+                entity.Property(e => e.Inventory).IsRequired();
                 entity.Property(e => e.SKU).HasMaxLength(50);
                 entity.Property(e => e.IsActive);
                 entity.Property(e => e.CreatedDate);
