@@ -68,10 +68,11 @@ namespace Store.Business.Services
         public async Task<InventoryResponseDto> CreateAsync(InventoryCreateDto createDto)
         {
             // Validate Product exists
-            var productExists = await _context.Products.AnyAsync(p => p.Id == createDto.ProductId && p.IsActive);
-            if (!productExists)
+            var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == createDto.ProductId && p.IsActive);
+            if (product == null)
                 throw new ArgumentException($"Product with ID {createDto.ProductId} not found or inactive.");
 
+            // Create inventory record (for tracking purposes)
             var inventory = new Inventory
             {
                 ProductId = createDto.ProductId,
@@ -79,17 +80,18 @@ namespace Store.Business.Services
                 CreatedDate = DateTime.UtcNow
             };
 
+            // Update the product's current inventory
+            product.Inventory += createDto.Quantity;
+
             _context.Inventories.Add(inventory);
             await _context.SaveChangesAsync();
-
-            var product = await _context.Products.FindAsync(createDto.ProductId);
 
             return new InventoryResponseDto
             {
                 Id = inventory.Id,
                 ProductId = inventory.ProductId,
-                ProductName = product?.Name ?? "",
-                ProductSKU = product?.SKU ?? "",
+                ProductName = product.Name,
+                ProductSKU = product.SKU ?? "",
                 Quantity = inventory.Quantity,
                 CreatedDate = inventory.CreatedDate
             };

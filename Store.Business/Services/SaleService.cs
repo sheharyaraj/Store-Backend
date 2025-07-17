@@ -192,12 +192,15 @@ namespace Store.Business.Services
             if (saleNumberExists)
                 throw new ArgumentException($"Sale with number '{createDto.SaleNumber}' already exists.");
 
-            // Validate all products exist
+            // Validate all products exist and have sufficient inventory
             foreach (var detail in createDto.SaleDetails)
             {
-                var productExists = await _context.Products.AnyAsync(p => p.Id == detail.ProductId && p.IsActive);
-                if (!productExists)
+                var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == detail.ProductId && p.IsActive);
+                if (product == null)
                     throw new ArgumentException($"Product with ID {detail.ProductId} not found or inactive.");
+                
+                if (product.Inventory < detail.Quantity)
+                    throw new ArgumentException($"Insufficient inventory for product '{product.Name}'. Available: {product.Inventory}, Requested: {detail.Quantity}");
             }
 
             var sale = new Sale
@@ -213,7 +216,7 @@ namespace Store.Business.Services
             _context.Sales.Add(sale);
             await _context.SaveChangesAsync();
 
-            // Add sale details
+            // Add sale details and update product inventory
             var saleDetails = new List<SaleDetail>();
             foreach (var detailDto in createDto.SaleDetails)
             {
@@ -228,6 +231,13 @@ namespace Store.Business.Services
                     CreatedDate = DateTime.UtcNow
                 };
                 saleDetails.Add(saleDetail);
+
+                // Reduce product inventory
+                var product = await _context.Products.FindAsync(detailDto.ProductId);
+                if (product != null)
+                {
+                    product.Inventory -= detailDto.Quantity;
+                }
             }
 
             _context.SaleDetails.AddRange(saleDetails);
