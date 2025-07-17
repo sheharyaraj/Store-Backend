@@ -180,6 +180,19 @@ namespace Store.Business.Services
             _context.Products.Add(product);
             await _context.SaveChangesAsync();
 
+            // Create initial inventory record if inventory > 0
+            if (createDto.Inventory > 0)
+            {
+                var initialInventory = new Inventory
+                {
+                    ProductId = product.Id,
+                    Quantity = createDto.Inventory,
+                    CreatedDate = DateTime.UtcNow
+                };
+                _context.Inventories.Add(initialInventory);
+                await _context.SaveChangesAsync();
+            }
+
             var lineItem = await _context.LineItems.FindAsync(createDto.LineItemId);
             var category = createDto.CategoryId.HasValue ? await _context.Categories.FindAsync(createDto.CategoryId.Value) : null;
 

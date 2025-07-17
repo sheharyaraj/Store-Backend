@@ -12,8 +12,8 @@ using Store.Models.Database;
 namespace Store.Migrations
 {
     [DbContext(typeof(StoreDbContext))]
-    [Migration("20250716131652_InitialCreateWithSeedData")]
-    partial class InitialCreateWithSeedData
+    [Migration("20250717120249_InitialCreateAndSeedData")]
+    partial class InitialCreateAndSeedData
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
