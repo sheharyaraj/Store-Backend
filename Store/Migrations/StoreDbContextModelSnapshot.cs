@@ -119,9 +119,14 @@ namespace Store.Migrations
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
 
+                    b.Property<int?>("SaleId")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("ProductId");
+
+                    b.HasIndex("SaleId");
 
                     b.ToTable("Inventories");
 
@@ -440,7 +445,13 @@ namespace Store.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("Store.Models.Models.Sale", "Sale")
+                        .WithMany()
+                        .HasForeignKey("SaleId");
+
                     b.Navigation("Product");
+
+                    b.Navigation("Sale");
                 });
 
             modelBuilder.Entity("Store.Models.Models.Product", b =>
