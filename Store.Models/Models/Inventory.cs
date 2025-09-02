@@ -19,5 +19,9 @@ namespace Store.Models.Models
 
         // Navigation properties
         public virtual Product Product { get; set; } = null!;
+        [ForeignKey("SaleId")]
+        public int? SaleId { get; set; }
+
+        public virtual Sale? Sale { get; set; }
     }
 }

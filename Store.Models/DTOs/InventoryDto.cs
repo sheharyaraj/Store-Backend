@@ -4,6 +4,7 @@ namespace Store.Models.DTOs
     {
         public int ProductId { get; set; }
         public int Quantity { get; set; }
+        public int? SaleId { get; set; }
     }
 
     public class InventoryUpdateDto
@@ -21,5 +22,6 @@ namespace Store.Models.DTOs
         public string ProductSKU { get; set; } = string.Empty;
         public int Quantity { get; set; }
         public DateTime CreatedDate { get; set; }
+        public int? SaleId { get; set; }
     }
 }

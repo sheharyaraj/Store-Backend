@@ -187,64 +187,87 @@ namespace Store.Business.Services
 
         public async Task<SaleResponseDto> CreateAsync(SaleCreateDto createDto)
         {
-            // Validate sale number uniqueness
-            var saleNumberExists = await _context.Sales.AnyAsync(s => s.SaleNumber == createDto.SaleNumber && s.IsActive);
-            if (saleNumberExists)
-                throw new ArgumentException($"Sale with number '{createDto.SaleNumber}' already exists.");
-
-            // Validate all products exist and have sufficient inventory
-            foreach (var detail in createDto.SaleDetails)
+            using (var transaction = await _context.Database.BeginTransactionAsync())
             {
-                var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == detail.ProductId && p.IsActive);
-                if (product == null)
-                    throw new ArgumentException($"Product with ID {detail.ProductId} not found or inactive.");
-                
-                if (product.Inventory < detail.Quantity)
-                    throw new ArgumentException($"Insufficient inventory for product '{product.Name}'. Available: {product.Inventory}, Requested: {detail.Quantity}");
-            }
-
-            var sale = new Sale
-            {
-                SaleNumber = createDto.SaleNumber,
-                TotalAmount = createDto.TotalAmount,
-                SaleDate = createDto.SaleDate,
-                CustomerName = createDto.CustomerName,
-                IsActive = true,
-                CreatedDate = DateTime.UtcNow
-            };
-
-            _context.Sales.Add(sale);
-            await _context.SaveChangesAsync();
-
-            // Add sale details and update product inventory
-            var saleDetails = new List<SaleDetail>();
-            foreach (var detailDto in createDto.SaleDetails)
-            {
-                var saleDetail = new SaleDetail
+                try
                 {
-                    SaleId = sale.Id,
-                    ProductId = detailDto.ProductId,
-                    Quantity = detailDto.Quantity,
-                    UnitPrice = detailDto.UnitPrice,
-                    TotalPrice = detailDto.TotalPrice,
-                    IsActive = true,
-                    CreatedDate = DateTime.UtcNow
-                };
-                saleDetails.Add(saleDetail);
+                    // Validate sale number uniqueness
+                    var saleNumberExists = await _context.Sales.AnyAsync(s => s.SaleNumber == createDto.SaleNumber && s.IsActive);
+                    if (saleNumberExists)
+                        throw new ArgumentException($"Sale with number '{createDto.SaleNumber}' already exists.");
 
-                // Reduce product inventory
-                var product = await _context.Products.FindAsync(detailDto.ProductId);
-                if (product != null)
+                    // Validate all products exist and have sufficient inventory
+                    foreach (var detail in createDto.SaleDetails)
+                    {
+                        var product = await _context.Products.FirstOrDefaultAsync(p => p.Id == detail.ProductId && p.IsActive);
+                        if (product == null)
+                            throw new ArgumentException($"Product with ID {detail.ProductId} not found or inactive.");
+                        
+                        if (product.Inventory < detail.Quantity)
+                            throw new ArgumentException($"Insufficient inventory for product '{product.Name}'. Available: {product.Inventory}, Requested: {detail.Quantity}");
+                    }
+
+                    var sale = new Sale
+                    {
+                        SaleNumber = createDto.SaleNumber,
+                        TotalAmount = createDto.TotalAmount,
+                        SaleDate = createDto.SaleDate,
+                        CustomerName = createDto.CustomerName,
+                        IsActive = true,
+                        CreatedDate = DateTime.UtcNow
+                    };
+
+                    _context.Sales.Add(sale);
+                    await _context.SaveChangesAsync();
+
+                    // Add sale details and update product inventory
+                    var saleDetails = new List<SaleDetail>();
+                    foreach (var detailDto in createDto.SaleDetails)
+                    {
+                        var saleDetail = new SaleDetail
+                        {
+                            SaleId = sale.Id,
+                            ProductId = detailDto.ProductId,
+                            Quantity = detailDto.Quantity,
+                            UnitPrice = detailDto.UnitPrice,
+                            TotalPrice = detailDto.TotalPrice,
+                            IsActive = true,
+                            CreatedDate = DateTime.UtcNow
+                        };
+                        saleDetails.Add(saleDetail);
+
+                        // Reduce product inventory and create negative inventory record
+                        var product = await _context.Products.FindAsync(detailDto.ProductId);
+                        if (product != null)
+                        {
+                            product.Inventory -= detailDto.Quantity;
+
+                            // Create negative inventory record for stock out
+                            var inventoryOut = new Inventory
+                            {
+                                ProductId = product.Id,
+                                Quantity = -detailDto.Quantity,
+                                CreatedDate = DateTime.UtcNow,
+                                SaleId = sale.Id
+                            };
+                            _context.Inventories.Add(inventoryOut);
+                        }
+                    }
+
+                    _context.SaleDetails.AddRange(saleDetails);
+                    await _context.SaveChangesAsync();
+
+                    await transaction.CommitAsync();
+
+                    // Return the created sale with details
+                    return await GetByIdAsync(sale.Id) ?? throw new InvalidOperationException("Failed to retrieve created sale.");
+                }
+                catch
                 {
-                    product.Inventory -= detailDto.Quantity;
+                    await transaction.RollbackAsync();
+                    throw;
                 }
             }
-
-            _context.SaleDetails.AddRange(saleDetails);
-            await _context.SaveChangesAsync();
-
-            // Return the created sale with details
-            return await GetByIdAsync(sale.Id) ?? throw new InvalidOperationException("Failed to retrieve created sale.");
         }
 
         public async Task<SaleResponseDto> UpdateAsync(SaleUpdateDto updateDto)
